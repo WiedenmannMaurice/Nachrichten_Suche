@@ -1,6 +1,7 @@
 package de.nachrichtensuche;
 
 import de.nachrichtensuche.preprocessing.FirstSentenceSplitter;
+import de.nachrichtensuche.preprocessing.GermanPreprocessor;
 import de.nachrichtensuche.preprocessing.TextSplit;
 import de.nachrichtensuche.preprocessing.TextSplitter;
 import org.apache.commons.csv.CSVFormat;
@@ -66,5 +67,15 @@ public class DatasetLoader {
         System.out.printf("Fallback: %d von %d (%.1f %%)%n",
                 fallbacks[0], articles.size(), 100.0 * fallbacks[0] / articles.size());
         System.out.printf("Durchschnittliche Länge des ersten Satzes: %.1f Wörter%n", avgWords);
+
+        GermanPreprocessor plain = new GermanPreprocessor(false);
+        GermanPreprocessor stemmed = new GermanPreprocessor(true);
+        System.out.println();
+        for (int i = 0; i < 3; i++) {
+            Article a = articles.get(random.nextInt(articles.size()));
+            System.out.println(a.firstSentence());
+            System.out.println("  ohne Stemming: " + plain.process(a.firstSentence()));
+            System.out.println("  mit Stemming:  " + stemmed.process(a.firstSentence()));
+        }
     }
 }
